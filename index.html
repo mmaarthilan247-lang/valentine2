@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Only You ❤️</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at top, #2a0a3d, #05050f);
+  overflow-x: hidden;
+}
+
+/* FLOATING HEARTS */
+.heart {
+  position: fixed;
+  bottom: -20px;
+  color: rgba(255, 105, 180, 0.6);
+  font-size: 18px;
+  animation: floatUp 8s linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0deg); opacity: 1; }
+  to { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+}
+
+/* SECTIONS */
+section {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+}
+
+/* INTRO */
+#intro {
+  text-align: center;
+  color: #fff;
+  animation: fadeIn 2s;
+}
+
+#intro h1 {
+  font-size: 44px;
+}
+
+#intro p {
+  opacity: 0.85;
+  font-size: 18px;
+}
+
+/* BUTTONS */
+button {
+  padding: 14px 40px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yesBtn {
+  background: linear-gradient(135deg, #ff4d6d, #ff8fab);
+  color: white;
+  box-shadow: 0 10px 30px rgba(255,77,109,0.6);
+}
+
+#noBtn {
+  background: #eee;
+  color: #333;
+  position: absolute;
+}
+
+button:hover {
+  transform: scale(1.08);
+}
+
+/* LETTER */
+#letterSection {
+  display: none;
+}
+
+.envelope {
+  width: 760px;
+  max-width: 95%;
+  background: linear-gradient(145deg, #ffdde1, #fff1f4);
+  border-radius: 25px;
+  padding: 20px;
+  animation: openEnvelope 1.5s ease forwards;
+}
+
+.paper {
+  background: #fffef8;
+  padding: 60px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.05),
+              0 35px 70px rgba(0,0,0,0.45);
+  animation: letterPop 1.2s ease;
+}
+
+.paper h2 {
+  text-align: center;
+  margin-top: 0;
+}
+
+.paper p {
+  font-size: 17px;
+  line-height: 1.95;
+  margin-bottom: 30px;
+}
+
+/* PHOTOS */
+#photos {
+  display: none;
+  background: #0b0b16;
+}
+
+.gallery {
+  max-width: 950px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 18px;
+  transition: 0.4s;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.gallery img:hover {
+  transform: scale(1.06);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes openEnvelope {
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
+}
+
+@keyframes letterPop {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+<script>
+for(let i=0;i<25;i++){
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤️";
+  h.style.left=Math.random()*100+"vw";
+  h.style.animationDuration=5+Math.random()*5+"s";
+  h.style.fontSize=14+Math.random()*20+"px";
+  document.body.appendChild(h);
+}
+</script>
+
+<!-- INTRO -->
+<section id="intro">
+  <div>
+    <h1>Hey…</h1>
+    <p>I made this with you in mind</p><br>
+    <button id="yesBtn" onclick="openLetter()">Yes</button>
+    <button id="noBtn" onmouseover="runNo()">No</button>
+  </div>
+</section>
+
+<!-- LETTER -->
+<section id="letterSection">
+  <div class="envelope">
+    <div class="paper">
+      <h2>A Letter for You</h2>
+
+      <p>
+        To my dear babyy,<br><br>
+        There are moments when words feel too small for what I feel, but I still want to try. 
+        From the beginning, there was something about you that felt calm and familiar, like a quiet place I didn’t know I was searching for. 
+        You have a way of making things feel lighter the days, the thoughts, even the silence. 
+        Being with you feels natural, unforced, and deeply comforting, and that is something I treasure more than I can properly explain.
+      </p>
+
+      <p>
+        What I admire most is not just the way you smile or speak, but the way you carry your heart with honesty, strength, and sincerity. 
+        I don’t promise perfection or a flawless story, but I promise intention, effort, and choosing you with the same certainty each day. 
+        This letter is not meant to impress, only to be honest. 
+        You matter to me, in ways that are steady, real, and lasting.I love you so muchh babyy.
+I lovee youu so soo muchhh. Love you foreverr.
+       
+      </p>
+
+      <div style="text-align:center;">
+        <button id="yesBtn" onclick="openPhotos()">See our memories 📸</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section id="photos">
+  <div class="gallery">
+    <img src="pic1.jpg">
+    <img src="pic2.jpg">
+    <img src="pic3.jpg">
+    <img src="pic4.jpg">
+    <img src="pic5.jpg">
+    <img src="pic6.jpg">
+  </div>
+</section>
+
+<script>
+function openLetter() {
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("letterSection").style.display = "flex";
+}
+
+function openPhotos() {
+  document.getElementById("letterSection").style.display = "none";
+  document.getElementById("photos").style.display = "flex";
+}
+
+function runNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.left = Math.random() * (window.innerWidth - 120) + "px";
+  btn.style.top = Math.random() * (window.innerHeight - 60) + "px";
+}
+</script>
+
+</body>
+</html>
+
+
